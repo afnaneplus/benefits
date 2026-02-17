@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Analytics Dashboard - Professional Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #10b981;
+            --success-dark: #059669;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --warning: #f59e0b;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--gray-900);
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--gray-600);
+            font-size: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-600);
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: var(--success-dark);
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: var(--danger-dark);
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.2s;
+            background: var(--gray-50);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input:disabled {
+            background: var(--gray-100);
+            cursor: not-allowed;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-prefix {
+            font-weight: 600;
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success:hover {
+            background: var(--success-dark);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-300);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-change {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .metric {
+            background: var(--gray-50);
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid var(--gray-100);
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-bottom: 6px;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .metric-unit {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-left: 4px;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border: 2px solid var(--success);
+            color: var(--success-dark);
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            border: 2px solid var(--danger);
+            color: var(--danger-dark);
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border: 2px solid var(--warning);
+            color: #92400e;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            border: 2px solid var(--primary);
+            color: var(--primary-dark);
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: var(--gray-200);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        .result-panel {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 20px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-300);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+            padding-top: 16px;
+            margin-top: 8px;
+            border-top: 2px solid var(--gray-400);
+        }
+
+        .result-label {
+            font-size: 15px;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .result-value.positive {
+            color: var(--success);
+        }
+
+        .result-value.negative {
+            color: var(--danger);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        .table th {
+            background: var(--gray-100);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 14px;
+            border-bottom: 2px solid var(--gray-300);
+        }
+
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 14px;
+        }
+
+        .table tr:hover {
+            background: var(--gray-50);
+        }
+
+        .scenario-card {
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .scenario-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .scenario-card.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .scenario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .scenario-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--gray-900);
+        }
+
+        .scenario-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .export-section {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--gray-200);
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+            }
+
+            .stat-value {
+                font-size: 28px;
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .updating {
+            animation: pulse 0.3s ease-in-out;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gray-900);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1000;
+            margin-bottom: 8px;
+        }
+
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .comparison-column {
+            background: var(--gray-50);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid var(--gray-200);
+        }
+
+        .comparison-header {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--gray-900);
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Business Analytics Dashboard</h1>
+            <p>Professional Financial Analysis & Campaign Management System</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('product')">
+                💰 Product Analysis
+            </button>
+            <button class="tab" onclick="switchTab('campaign')">
+                📈 Campaign Planning
+            </button>
+            <button class="tab" onclick="switchTab('results')">
+                🎯 Real Results
+            </button>
+            <button class="tab" onclick="switchTab('scenarios')">
+                🔮 Scenarios
+            </button>
+            <button class="tab" onclick="switchTab('reports')">
+                📑 Reports
+            </button>
+        </div>
+
+        <!-- Tab 1: Product Analysis -->
+        <div id="product-tab" class="tab-content active">
+            <div class="grid grid-2">
+                <!-- Cost Input Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">💵 Cost Structure</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Product Purchase Cost (DH)</label>
+                        <input type="number" id="purchaseCost" class="form-input" value="39" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Order Confirmation Cost (DH)</label>
+                        <input type="number" id="confirmationCost" class="form-input" value="30" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Delivery Cost (DH)</label>
+                        <input type="number" id="deliveryCost" class="form-input" value="35" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Additional Costs (Optional)</label>
+                        <input type="number" id="additionalCosts" class="form-input" value="0" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Selling Price (DH)</label>
+                        <input type="number" id="sellingPrice" class="form-input" value="219" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="calculateProduct()">
+                        🔄 Recalculate Analysis
+                    </button>
+                </div>
+
+                <!-- Results Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📊 Financial Metrics</h2>
+                        <span class="badge badge-success" id="profitabilityBadge">Profitable</span>
+                    </div>
+
+                    <div id="productAlert"></div>
+
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">Total Cost</div>
+                            <div class="metric-value" id="totalCost">104<span class="metric-unit">DH</span></div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Net Profit</div>
+                            <div class="metric-value" id="netProfit">115<span class="metric-unit">DH</span></div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Margin</div>
+                            <div class="metric-value" id="profitMargin">52.5<span class="metric-unit">%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="result-panel">
+                        <div class="result-row">
+                            <span class="result-label">Purchase Cost</span>
+                            <span class="result-value" id="displayPurchase">39 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Confirmation Cost</span>
+                            <span class="result-value" id="displayConfirmation">30 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Delivery Cost</span>
+                            <span class="result-value" id="displayDelivery">35 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Additional Costs</span>
+                            <span class="result-value" id="displayAdditional">0 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Revenue per Unit</span>
+                            <span class="result-value positive" id="displayRevenue">219 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Profit per Unit</span>
+                            <span class="result-value positive" id="displayProfit">115 DH</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div style="font-weight: 600; margin-bottom: 12px;">Cost Breakdown</div>
+                        <canvas id="costChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volume Analysis -->
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h2 class="card-title">📦 Volume Analysis</h2>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Number of Units to Sell</label>
+                    <input type="number" id="volumeUnits" class="form-input" value="10" oninput="handleRealTimeUpdate()">
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-value" id="volumeRevenue">2,190 DH</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <div class="stat-label">Total Profit</div>
+                        <div class="stat-value" id="volumeProfit">1,150 DH</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                        <div class="stat-label">Total Costs</div>
+                        <div class="stat-value" id="volumeCost">1,040 DH</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Campaign Planning -->
+        <div id="campaign-tab" class="tab-content">
+            <div class="grid grid-2">
+                <!-- Budget Input -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">💳 Campaign Budget</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Total Ads Budget (DH)</label>
+                        <input type="number" id="adsBudget" class="form-input" value="5000" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Expected Conversion Rate (%)</label>
+                        <input type="number" id="conversionRate" class="form-input" value="2" step="0.1" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Expected Traffic/Clicks</label>
+                        <input type="number" id="expectedTraffic" class="form-input" value="1000" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Cost Per Click - CPC (DH)</label>
+                        <input type="number" id="cpc" class="form-input" value="5" step="0.1" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="calculateCampaign()">
+                        📊 Calculate Campaign Forecast
+                    </button>
+                </div>
+
+                <!-- Campaign Forecast -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">🎯 Campaign Forecast</h2>
+                        <span class="badge badge-info" id="campaignStatus">Analyzing...</span>
+                    </div>
+
+                    <div id="campaignAlert"></div>
+
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">Expected Sales</div>
+                            <div class="metric-value" id="expectedSales">20<span class="metric-unit">units</span></div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Cost Per Sale</div>
+                            <div class="metric-value" id="costPerSale">250<span class="metric-unit">DH</span></div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Expected ROAS</div>
+                            <div class="metric-value" id="expectedROAS">0.88<span class="metric-unit">x</span></div>
+                        </div>
+                    </div>
+
+                    <div class="result-panel">
+                        <div class="result-row">
+                            <span class="result-label">Ads Budget</span>
+                            <span class="result-value" id="displayAdsBudget">5,000 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Expected Revenue</span>
+                            <span class="result-value" id="expectedRevenue">4,380 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Product Costs</span>
+                            <span class="result-value" id="campaignProductCosts">2,080 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Expected Net Profit</span>
+                            <span class="result-value" id="expectedNetProfit">-700 DH</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Break-Even Analysis -->
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h2 class="card-title">⚖️ Break-Even Analysis</h2>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);">
+                        <div class="stat-label">Break-Even Units</div>
+                        <div class="stat-value" id="breakEvenUnits">44</div>
+                        <div class="stat-change">To cover ads budget</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);">
+                        <div class="stat-label">Break-Even Revenue</div>
+                        <div class="stat-value" id="breakEvenRevenue">9,636 DH</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                        <div class="stat-label">Required ROAS</div>
+                        <div class="stat-value" id="requiredROAS">1.93x</div>
+                        <div class="stat-change">Minimum to break even</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div style="font-weight: 600; margin-bottom: 12px;">Profitability vs Sales Volume</div>
+                    <canvas id="breakEvenChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Real Results -->
+        <div id="results-tab" class="tab-content">
+            <div class="grid grid-2">
+                <!-- Actual Data Input -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📥 Actual Campaign Data</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Actual Units Sold</label>
+                        <input type="number" id="actualSales" class="form-input" value="0" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Actual Ads Spend (DH)</label>
+                        <input type="number" id="actualAdsSpend" class="form-input" value="0" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Actual Conversion Rate (%)</label>
+                        <input type="number" id="actualConversionRate" class="form-input" value="0" step="0.1" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Additional Campaign Costs (Optional)</label>
+                        <input type="number" id="additionalCampaignCosts" class="form-input" value="0" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Refunds/Returns (Optional)</label>
+                        <input type="number" id="refunds" class="form-input" value="0" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <button class="btn btn-success btn-block" onclick="calculateResults()">
+                        ✅ Calculate Final Results
+                    </button>
+                </div>
+
+                <!-- Final Results -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">🏆 Campaign Performance</h2>
+                        <span class="badge" id="finalResultBadge">-</span>
+                    </div>
+
+                    <div id="resultsAlert"></div>
+
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">Total Revenue</div>
+                            <div class="metric-value" id="actualRevenue">0<span class="metric-unit">DH</span></div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Total Costs</div>
+                            <div class="metric-value" id="actualTotalCosts">0<span class="metric-unit">DH</span></div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Actual ROAS</div>
+                            <div class="metric-value" id="actualROAS">0<span class="metric-unit">x</span></div>
+                        </div>
+                    </div>
+
+                    <div class="result-panel">
+                        <div class="result-row">
+                            <span class="result-label">Gross Revenue</span>
+                            <span class="result-value" id="displayGrossRevenue">0 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Product Costs</span>
+                            <span class="result-value" id="displayProductCosts">0 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Ads Spend</span>
+                            <span class="result-value" id="displayAdsSpend">0 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Other Costs</span>
+                            <span class="result-value" id="displayOtherCosts">0 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Refunds</span>
+                            <span class="result-value" id="displayRefunds">0 DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Net Profit/Loss</span>
+                            <span class="result-value" id="displayNetResult">0 DH</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <div style="font-weight: 600; margin-bottom: 8px;">ROI Progress</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="roiProgress" style="width: 0%"></div>
+                        </div>
+                        <div style="font-size: 13px; color: var(--gray-600); margin-top: 8px;" id="roiLabel">0% ROI</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Comparison -->
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Forecast vs Actual</h2>
+                </div>
+
+                <div class="comparison-table">
+                    <div class="comparison-column">
+                        <div class="comparison-header">📈 Forecasted</div>
+                        <div class="result-row">
+                            <span class="result-label">Sales</span>
+                            <span class="result-value" id="compareExpectedSales">-</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Revenue</span>
+                            <span class="result-value" id="compareExpectedRevenue">-</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Profit</span>
+                            <span class="result-value" id="compareExpectedProfit">-</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">ROAS</span>
+                            <span class="result-value" id="compareExpectedROAS">-</span>
+                        </div>
+                    </div>
+
+                    <div class="comparison-column" style="border-color: var(--primary);">
+                        <div class="comparison-header">🎯 Actual</div>
+                        <div class="result-row">
+                            <span class="result-label">Sales</span>
+                            <span class="result-value" id="compareActualSales">-</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Revenue</span>
+                            <span class="result-value" id="compareActualRevenue">-</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Profit</span>
+                            <span class="result-value" id="compareActualProfit">-</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">ROAS</span>
+                            <span class="result-value" id="compareActualROAS">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Scenarios -->
+        <div id="scenarios-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🔮 Scenario Analysis</h2>
+                    <button class="btn btn-primary" onclick="generateScenarios()">Generate Scenarios</button>
+                </div>
+
+                <div id="scenariosContent">
+                    <p style="color: var(--gray-600); text-align: center; padding: 40px;">
+                        Click "Generate Scenarios" to create optimistic, realistic, and pessimistic projections
+                    </p>
+                </div>
+            </div>
+
+            <!-- What-If Calculator -->
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h2 class="card-title">🎲 What-If Calculator</h2>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label">If I spend (DH)</label>
+                        <input type="number" id="whatIfBudget" class="form-input" value="10000" oninput="handleRealTimeUpdate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">And achieve ROAS of</label>
+                        <input type="number" id="whatIfROAS" class="form-input" value="2" step="0.1" oninput="handleRealTimeUpdate()">
+                    </div>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="metric">
+                        <div class="metric-label">Required Sales</div>
+                        <div class="metric-value" id="whatIfSales">-<span class="metric-unit">units</span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Total Revenue</div>
+                        <div class="metric-value" id="whatIfRevenue">-<span class="metric-unit">DH</span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Net Profit</div>
+                        <div class="metric-value" id="whatIfProfit">-<span class="metric-unit">DH</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 5: Reports -->
+        <div id="reports-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📑 Executive Summary</h2>
+                </div>
+
+                <div id="executiveSummary">
+                    <div class="alert alert-info">
+                        <span style="font-size: 24px;">ℹ️</span>
+                        <div>
+                            <strong>Ready to Generate Report</strong><br>
+                            Fill in your data in the other tabs and return here for a comprehensive executive summary.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <button class="btn btn-primary" onclick="generateReport()">
+                        📄 Generate Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportToCSV()">
+                        📊 Export to CSV
+                    </button>
+                    <button class="btn btn-secondary" onclick="saveData()">
+                        💾 Save Data
+                    </button>
+                    <button class="btn btn-secondary" onclick="loadData()">
+                        📂 Load Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Historical Performance -->
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h2 class="card-title">📈 Key Performance Indicators</h2>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Current Value</th>
+                            <th>Status</th>
+                            <th>Benchmark</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kpiTable">
+                        <tr>
+                            <td>Profit Margin</td>
+                            <td id="kpiMargin">-</td>
+                            <td><span class="badge badge-success">Excellent</span></td>
+                            <td>> 30%</td>
+                        </tr>
+                        <tr>
+                            <td>Cost Per Sale</td>
+                            <td id="kpiCPS">-</td>
+                            <td><span class="badge badge-warning">Monitor</span></td>
+                            <td>< Net Profit</td>
+                        </tr>
+                        <tr>
+                            <td>ROAS</td>
+                            <td id="kpiROAS">-</td>
+                            <td><span class="badge badge-info">Target</span></td>
+                            <td>> 2.0x</td>
+                        </tr>
+                        <tr>
+                            <td>Conversion Rate</td>
+                            <td id="kpiCR">-</td>
+                            <td><span class="badge badge-success">Good</span></td>
+                            <td>> 1.5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let appState = {
+            product: {
+                purchaseCost: 39,
+                confirmationCost: 30,
+                deliveryCost: 35,
+                additionalCosts: 0,
+                sellingPrice: 219,
+                totalCost: 104,
+                netProfit: 115,
+                margin: 52.5
+            },
+            campaign: {
+                budget: 5000,
+                conversionRate: 2,
+                traffic: 1000,
+                cpc: 5
+            },
+            results: {
+                actualSales: 0,
+                actualSpend: 0,
+                actualConversion: 0
+            }
+        };
+
+        // Debounce timer for performance optimization
+        let updateTimer = null;
+
+        // Central real-time update handler
+        function handleRealTimeUpdate() {
+            // Add visual feedback
+            const metricsElements = document.querySelectorAll('.metric-value, .result-value, .stat-value');
+            metricsElements.forEach(el => el.classList.add('updating'));
+
+            // Clear previous timer
+            if (updateTimer) {
+                clearTimeout(updateTimer);
+            }
+
+            // Set new timer for smooth performance (updates after 150ms of no typing)
+            updateTimer = setTimeout(() => {
+                calculateProduct();
+                calculateVolume();
+                calculateCampaign();
+                calculateResults();
+                calculateWhatIf();
+
+                // Remove visual feedback after update
+                setTimeout(() => {
+                    metricsElements.forEach(el => el.classList.remove('updating'));
+                }, 300);
+            }, 150);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedData();
+            handleRealTimeUpdate();
+        });
+
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        // Product calculations
+        function calculateProduct() {
+            const purchase = parseFloat(document.getElementById('purchaseCost').value) || 0;
+            const confirmation = parseFloat(document.getElementById('confirmationCost').value) || 0;
+            const delivery = parseFloat(document.getElementById('deliveryCost').value) || 0;
+            const additional = parseFloat(document.getElementById('additionalCosts').value) || 0;
+            const selling = parseFloat(document.getElementById('sellingPrice').value) || 0;
+
+            const totalCost = purchase + confirmation + delivery + additional;
+            const netProfit = selling - totalCost;
+            const margin = selling > 0 ? (netProfit / selling * 100) : 0;
+
+            // Update state
+            appState.product = {
+                purchaseCost: purchase,
+                confirmationCost: confirmation,
+                deliveryCost: delivery,
+                additionalCosts: additional,
+                sellingPrice: selling,
+                totalCost: totalCost,
+                netProfit: netProfit,
+                margin: margin
+            };
+
+            // Update UI
+            document.getElementById('totalCost').innerHTML = `${totalCost.toFixed(0)}<span class="metric-unit">DH</span>`;
+            document.getElementById('netProfit').innerHTML = `${netProfit.toFixed(0)}<span class="metric-unit">DH</span>`;
+            document.getElementById('profitMargin').innerHTML = `${margin.toFixed(1)}<span class="metric-unit">%</span>`;
+
+            document.getElementById('displayPurchase').textContent = `${purchase.toFixed(0)} DH`;
+            document.getElementById('displayConfirmation').textContent = `${confirmation.toFixed(0)} DH`;
+            document.getElementById('displayDelivery').textContent = `${delivery.toFixed(0)} DH`;
+            document.getElementById('displayAdditional').textContent = `${additional.toFixed(0)} DH`;
+            document.getElementById('displayRevenue').textContent = `${selling.toFixed(0)} DH`;
+            document.getElementById('displayProfit').textContent = `${netProfit.toFixed(0)} DH`;
+
+            // Update badge
+            const badge = document.getElementById('profitabilityBadge');
+            if (margin > 40) {
+                badge.textContent = 'Excellent';
+                badge.className = 'badge badge-success';
+            } else if (margin > 20) {
+                badge.textContent = 'Good';
+                badge.className = 'badge badge-info';
+            } else if (margin > 0) {
+                badge.textContent = 'Low Margin';
+                badge.className = 'badge badge-warning';
+            } else {
+                badge.textContent = 'Unprofitable';
+                badge.className = 'badge badge-danger';
+            }
+
+            // Alert
+            const alertDiv = document.getElementById('productAlert');
+            if (netProfit <= 0) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <span style="font-size: 24px;">⚠️</span>
+                        <div>
+                            <strong>Warning!</strong><br>
+                            Your product is selling at a loss. Consider raising the price or reducing costs.
+                        </div>
+                    </div>
+                `;
+            } else if (margin < 20) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <span style="font-size: 24px;">⚡</span>
+                        <div>
+                            <strong>Low Margin Alert</strong><br>
+                            Your profit margin is below 20%. This leaves little room for marketing costs.
+                        </div>
+                    </div>
+                `;
+            } else {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <span style="font-size: 24px;">✅</span>
+                        <div>
+                            <strong>Healthy Margins</strong><br>
+                            Your product has strong profitability. You have room for marketing investment.
+                        </div>
+                    </div>
+                `;
+            }
+
+            drawCostChart();
+            calculateVolume();
+        }
+
+        function calculateVolume() {
+            const units = parseFloat(document.getElementById('volumeUnits').value) || 0;
+            const revenue = units * appState.product.sellingPrice;
+            const profit = units * appState.product.netProfit;
+            const cost = units * appState.product.totalCost;
+
+            document.getElementById('volumeRevenue').textContent = `${revenue.toLocaleString()} DH`;
+            document.getElementById('volumeProfit').textContent = `${profit.toLocaleString()} DH`;
+            document.getElementById('volumeCost').textContent = `${cost.toLocaleString()} DH`;
+        }
+
+        function calculateCampaign() {
+            const budget = parseFloat(document.getElementById('adsBudget').value) || 0;
+            const conversionRate = parseFloat(document.getElementById('conversionRate').value) || 0;
+            const traffic = parseFloat(document.getElementById('expectedTraffic').value) || 0;
+            const cpc = parseFloat(document.getElementById('cpc').value) || 0;
+
+            const expectedSales = Math.floor(traffic * (conversionRate / 100));
+            const costPerSale = expectedSales > 0 ? budget / expectedSales : 0;
+            const expectedRevenue = expectedSales * appState.product.sellingPrice;
+            const productCosts = expectedSales * appState.product.totalCost;
+            const expectedNetProfit = expectedRevenue - productCosts - budget;
+            const expectedROAS = budget > 0 ? expectedRevenue / budget : 0;
+
+            // Break-even calculations
+            const breakEvenUnits = Math.ceil(budget / appState.product.netProfit);
+            const breakEvenRevenue = breakEvenUnits * appState.product.sellingPrice;
+            const requiredROAS = budget > 0 ? breakEvenRevenue / budget : 0;
+
+            // Update UI
+            document.getElementById('expectedSales').innerHTML = `${expectedSales}<span class="metric-unit">units</span>`;
+            document.getElementById('costPerSale').innerHTML = `${costPerSale.toFixed(0)}<span class="metric-unit">DH</span>`;
+            document.getElementById('expectedROAS').innerHTML = `${expectedROAS.toFixed(2)}<span class="metric-unit">x</span>`;
+
+            document.getElementById('displayAdsBudget').textContent = `${budget.toLocaleString()} DH`;
+            document.getElementById('expectedRevenue').textContent = `${expectedRevenue.toLocaleString()} DH`;
+            document.getElementById('campaignProductCosts').textContent = `${productCosts.toLocaleString()} DH`;
+            
+            const profitElement = document.getElementById('expectedNetProfit');
+            profitElement.textContent = `${expectedNetProfit.toLocaleString()} DH`;
+            profitElement.className = expectedNetProfit >= 0 ? 'result-value positive' : 'result-value negative';
+
+            // Break-even
+            document.getElementById('breakEvenUnits').textContent = breakEvenUnits;
+            document.getElementById('breakEvenRevenue').textContent = `${breakEvenRevenue.toLocaleString()} DH`;
+            document.getElementById('requiredROAS').textContent = `${requiredROAS.toFixed(2)}x`;
+
+            // Status badge
+            const statusBadge = document.getElementById('campaignStatus');
+            if (expectedROAS >= 2) {
+                statusBadge.textContent = 'Profitable';
+                statusBadge.className = 'badge badge-success';
+            } else if (expectedROAS >= 1) {
+                statusBadge.textContent = 'Break-Even';
+                statusBadge.className = 'badge badge-warning';
+            } else {
+                statusBadge.textContent = 'Risky';
+                statusBadge.className = 'badge badge-danger';
+            }
+
+            // Alert
+            const alertDiv = document.getElementById('campaignAlert');
+            if (expectedROAS < 1) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <span style="font-size: 24px;">🚨</span>
+                        <div>
+                            <strong>High Risk Campaign</strong><br>
+                            Projected ROAS is below 1.0. You're expected to lose ${Math.abs(expectedNetProfit).toLocaleString()} DH.
+                        </div>
+                    </div>
+                `;
+            } else if (expectedROAS < 1.5) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <span style="font-size: 24px;">⚠️</span>
+                        <div>
+                            <strong>Marginal Campaign</strong><br>
+                            Low ROAS. Consider improving conversion rate or reducing ad costs.
+                        </div>
+                    </div>
+                `;
+            } else {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <span style="font-size: 24px;">🎯</span>
+                        <div>
+                            <strong>Profitable Forecast</strong><br>
+                            This campaign is projected to generate ${expectedNetProfit.toLocaleString()} DH in profit.
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Store for comparison
+            appState.campaign.expectedSales = expectedSales;
+            appState.campaign.expectedRevenue = expectedRevenue;
+            appState.campaign.expectedProfit = expectedNetProfit;
+            appState.campaign.expectedROAS = expectedROAS;
+
+            drawBreakEvenChart(breakEvenUnits);
+        }
+
+        function calculateResults() {
+            const actualSales = parseFloat(document.getElementById('actualSales').value) || 0;
+            const actualSpend = parseFloat(document.getElementById('actualAdsSpend').value) || 0;
+            const additionalCosts = parseFloat(document.getElementById('additionalCampaignCosts').value) || 0;
+            const refunds = parseFloat(document.getElementById('refunds').value) || 0;
+
+            const grossRevenue = actualSales * appState.product.sellingPrice;
+            const productCosts = actualSales * appState.product.totalCost;
+            const totalCosts = productCosts + actualSpend + additionalCosts + refunds;
+            const netResult = grossRevenue - totalCosts;
+            const actualROAS = actualSpend > 0 ? grossRevenue / actualSpend : 0;
+            const roi = actualSpend > 0 ? (netResult / actualSpend * 100) : 0;
+
+            // Update UI
+            document.getElementById('actualRevenue').innerHTML = `${grossRevenue.toLocaleString()}<span class="metric-unit">DH</span>`;
+            document.getElementById('actualTotalCosts').innerHTML = `${totalCosts.toLocaleString()}<span class="metric-unit">DH</span>`;
+            document.getElementById('actualROAS').innerHTML = `${actualROAS.toFixed(2)}<span class="metric-unit">x</span>`;
+
+            document.getElementById('displayGrossRevenue').textContent = `${grossRevenue.toLocaleString()} DH`;
+            document.getElementById('displayProductCosts').textContent = `${productCosts.toLocaleString()} DH`;
+            document.getElementById('displayAdsSpend').textContent = `${actualSpend.toLocaleString()} DH`;
+            document.getElementById('displayOtherCosts').textContent = `${additionalCosts.toLocaleString()} DH`;
+            document.getElementById('displayRefunds').textContent = `${refunds.toLocaleString()} DH`;
+            
+            const netElement = document.getElementById('displayNetResult');
+            netElement.textContent = `${netResult.toLocaleString()} DH`;
+            netElement.className = netResult >= 0 ? 'result-value positive' : 'result-value negative';
+
+            // Badge
+            const badge = document.getElementById('finalResultBadge');
+            if (netResult > 0) {
+                badge.textContent = '✅ Profitable';
+                badge.className = 'badge badge-success';
+            } else if (netResult === 0) {
+                badge.textContent = '⚖️ Break-Even';
+                badge.className = 'badge badge-warning';
+            } else {
+                badge.textContent = '❌ Loss';
+                badge.className = 'badge badge-danger';
+            }
+
+            // ROI Progress
+            const roiProgress = Math.min(Math.max((roi + 100) / 2, 0), 100);
+            document.getElementById('roiProgress').style.width = `${roiProgress}%`;
+            document.getElementById('roiLabel').textContent = `${roi.toFixed(1)}% ROI`;
+
+            // Alert
+            const alertDiv = document.getElementById('resultsAlert');
+            if (netResult < 0) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <span style="font-size: 24px;">📉</span>
+                        <div>
+                            <strong>Campaign Loss</strong><br>
+                            You lost ${Math.abs(netResult).toLocaleString()} DH on this campaign. Review your targeting and optimization.
+                        </div>
+                    </div>
+                `;
+            } else if (netResult > 0) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <span style="font-size: 24px;">🎉</span>
+                        <div>
+                            <strong>Profitable Campaign!</strong><br>
+                            You generated ${netResult.toLocaleString()} DH in profit with ${roi.toFixed(1)}% ROI.
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Comparison
+            if (appState.campaign.expectedSales) {
+                document.getElementById('compareExpectedSales').textContent = `${appState.campaign.expectedSales} units`;
+                document.getElementById('compareExpectedRevenue').textContent = `${appState.campaign.expectedRevenue.toLocaleString()} DH`;
+                document.getElementById('compareExpectedProfit').textContent = `${appState.campaign.expectedProfit.toLocaleString()} DH`;
+                document.getElementById('compareExpectedROAS').textContent = `${appState.campaign.expectedROAS.toFixed(2)}x`;
+            }
+
+            document.getElementById('compareActualSales').textContent = `${actualSales} units`;
+            document.getElementById('compareActualRevenue').textContent = `${grossRevenue.toLocaleString()} DH`;
+            document.getElementById('compareActualProfit').textContent = `${netResult.toLocaleString()} DH`;
+            document.getElementById('compareActualROAS').textContent = `${actualROAS.toFixed(2)}x`;
+        }
+
+        function generateScenarios() {
+            const budget = parseFloat(document.getElementById('adsBudget').value) || 5000;
+            
+            const scenarios = [
+                {
+                    name: '🔥 Optimistic',
+                    conversionRate: 3.5,
+                    cpc: 4,
+                    description: 'Best case - high conversion, low costs'
+                },
+                {
+                    name: '📊 Realistic',
+                    conversionRate: 2,
+                    cpc: 5,
+                    description: 'Expected performance based on market averages'
+                },
+                {
+                    name: '⚠️ Pessimistic',
+                    conversionRate: 1,
+                    cpc: 7,
+                    description: 'Worst case - low conversion, high costs'
+                }
+            ];
+
+            let html = '<div class="grid grid-3">';
+
+            scenarios.forEach(scenario => {
+                const clicks = Math.floor(budget / scenario.cpc);
+                const sales = Math.floor(clicks * (scenario.conversionRate / 100));
+                const revenue = sales * appState.product.sellingPrice;
+                const costs = sales * appState.product.totalCost;
+                const profit = revenue - costs - budget;
+                const roas = budget > 0 ? revenue / budget : 0;
+
+                const statusClass = profit > 0 ? 'success' : profit === 0 ? 'warning' : 'danger';
+
+                html += `
+                    <div class="scenario-card">
+                        <div class="scenario-header">
+                            <div class="scenario-title">${scenario.name}</div>
+                            <span class="badge badge-${statusClass}">${roas.toFixed(2)}x ROAS</span>
+                        </div>
+                        <p style="font-size: 13px; color: var(--gray-600); margin-bottom: 12px;">${scenario.description}</p>
+                        <div class="scenario-metrics">
+                            <div>
+                                <div style="font-size: 11px; color: var(--gray-500);">Sales</div>
+                                <div style="font-weight: 700;">${sales} units</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 11px; color: var(--gray-500);">Revenue</div>
+                                <div style="font-weight: 700;">${revenue.toLocaleString()} DH</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 11px; color: var(--gray-500);">Profit</div>
+                                <div style="font-weight: 700; color: ${profit > 0 ? 'var(--success)' : 'var(--danger)'};">${profit.toLocaleString()} DH</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            document.getElementById('scenariosContent').innerHTML = html;
+        }
+
+        function calculateWhatIf() {
+            const budget = parseFloat(document.getElementById('whatIfBudget').value) || 0;
+            const targetROAS = parseFloat(document.getElementById('whatIfROAS').value) || 0;
+
+            const targetRevenue = budget * targetROAS;
+            const requiredSales = Math.ceil(targetRevenue / appState.product.sellingPrice);
+            const productCosts = requiredSales * appState.product.totalCost;
+            const profit = targetRevenue - productCosts - budget;
+
+            document.getElementById('whatIfSales').innerHTML = `${requiredSales}<span class="metric-unit">units</span>`;
+            document.getElementById('whatIfRevenue').innerHTML = `${targetRevenue.toLocaleString()}<span class="metric-unit">DH</span>`;
+            document.getElementById('whatIfProfit').innerHTML = `${profit.toLocaleString()}<span class="metric-unit">DH</span>`;
+        }
+
+        function generateReport() {
+            const reportDiv = document.getElementById('executiveSummary');
+            
+            const html = `
+                <div style="padding: 20px; background: var(--gray-50); border-radius: 12px; border: 2px solid var(--gray-200);">
+                    <h3 style="margin-bottom: 20px; color: var(--gray-900);">Executive Summary Report</h3>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h4 style="color: var(--primary); margin-bottom: 12px;">📦 Product Analysis</h4>
+                        <div class="result-row">
+                            <span class="result-label">Product Unit Cost</span>
+                            <span class="result-value">${appState.product.totalCost.toFixed(0)} DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Selling Price</span>
+                            <span class="result-value">${appState.product.sellingPrice.toFixed(0)} DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Net Profit per Unit</span>
+                            <span class="result-value positive">${appState.product.netProfit.toFixed(0)} DH</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Profit Margin</span>
+                            <span class="result-value positive">${appState.product.margin.toFixed(1)}%</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <h4 style="color: var(--primary); margin-bottom: 12px;">📊 Campaign Forecast</h4>
+                        ${appState.campaign.expectedSales ? `
+                            <div class="result-row">
+                                <span class="result-label">Expected Sales</span>
+                                <span class="result-value">${appState.campaign.expectedSales} units</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Projected ROAS</span>
+                                <span class="result-value">${appState.campaign.expectedROAS.toFixed(2)}x</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Expected Profit</span>
+                                <span class="result-value ${appState.campaign.expectedProfit >= 0 ? 'positive' : 'negative'}">${appState.campaign.expectedProfit.toLocaleString()} DH</span>
+                            </div>
+                        ` : '<p style="color: var(--gray-600);">Complete campaign planning to see forecast</p>'}
+                    </div>
+
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 12px;">💡 Recommendations</h4>
+                        <ul style="margin-left: 20px; color: var(--gray-700);">
+                            ${appState.product.margin > 40 ? 
+                                '<li>✅ Excellent margins - you have room for aggressive marketing</li>' : 
+                                '<li>⚠️ Consider optimizing costs or increasing price</li>'
+                            }
+                            ${appState.product.netProfit > 100 ? 
+                                '<li>✅ Strong unit economics support scalability</li>' : 
+                                '<li>💡 Focus on increasing average order value</li>'
+                            }
+                            <li>📈 Aim for ROAS above 2.0x for sustainable growth</li>
+                            <li>🎯 Test different conversion rates to optimize performance</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            reportDiv.innerHTML = html;
+
+            // Update KPI table
+            document.getElementById('kpiMargin').textContent = `${appState.product.margin.toFixed(1)}%`;
+            document.getElementById('kpiCPS').textContent = appState.campaign.expectedSales ? 
+                `${(parseFloat(document.getElementById('adsBudget').value) / appState.campaign.expectedSales).toFixed(0)} DH` : '-';
+            document.getElementById('kpiROAS').textContent = appState.campaign.expectedROAS ? 
+                `${appState.campaign.expectedROAS.toFixed(2)}x` : '-';
+            document.getElementById('kpiCR').textContent = `${parseFloat(document.getElementById('conversionRate').value) || 0}%`;
+        }
+
+        function drawCostChart() {
+            const canvas = document.getElementById('costChart');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const data = [
+                { label: 'Purchase', value: appState.product.purchaseCost, color: '#2563eb' },
+                { label: 'Confirmation', value: appState.product.confirmationCost, color: '#10b981' },
+                { label: 'Delivery', value: appState.product.deliveryCost, color: '#f59e0b' },
+                { label: 'Other', value: appState.product.additionalCosts, color: '#6b7280' }
+            ];
+
+            const total = data.reduce((sum, item) => sum + item.value, 0);
+            let startAngle = -Math.PI / 2;
+
+            // Draw pie chart
+            data.forEach(item => {
+                if (item.value > 0) {
+                    const sliceAngle = (item.value / total) * 2 * Math.PI;
+                    
+                    ctx.beginPath();
+                    ctx.arc(200, 100, 80, startAngle, startAngle + sliceAngle);
+                    ctx.lineTo(200, 100);
+                    ctx.fillStyle = item.color;
+                    ctx.fill();
+                    
+                    startAngle += sliceAngle;
+                }
+            });
+
+            // Draw legend
+            let legendY = 20;
+            data.forEach(item => {
+                if (item.value > 0) {
+                    ctx.fillStyle = item.color;
+                    ctx.fillRect(320, legendY, 15, 15);
+                    ctx.fillStyle = '#374151';
+                    ctx.font = '13px Arial';
+                    ctx.fillText(`${item.label}: ${item.value} DH`, 340, legendY + 12);
+                    legendY += 25;
+                }
+            });
+        }
+
+        function drawBreakEvenChart(breakEven) {
+            const canvas = document.getElementById('breakEvenChart');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const maxUnits = breakEven * 2;
+            const budget = parseFloat(document.getElementById('adsBudget').value) || 0;
+            
+            // Draw axes
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(50, 170);
+            ctx.lineTo(380, 170);
+            ctx.moveTo(50, 20);
+            ctx.lineTo(50, 170);
+            ctx.stroke();
+
+            // Draw profit line
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let units = 0; units <= maxUnits; units += 5) {
+                const revenue = units * appState.product.sellingPrice;
+                const costs = (units * appState.product.totalCost) + budget;
+                const profit = revenue - costs;
+                
+                const x = 50 + (units / maxUnits) * 330;
+                const y = 170 - ((profit + budget) / (budget * 2)) * 150;
+                
+                if (units === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.stroke();
+
+            // Draw break-even line
+            ctx.strokeStyle = '#ef4444';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(50, 95);
+            ctx.lineTo(380, 95);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Mark break-even point
+            const beX = 50 + (breakEven / maxUnits) * 330;
+            ctx.fillStyle = '#2563eb';
+            ctx.beginPath();
+            ctx.arc(beX, 95, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Labels
+            ctx.fillStyle = '#374151';
+            ctx.font = '12px Arial';
+            ctx.fillText('Break-Even: ' + breakEven + ' units', beX - 40, 85);
+            ctx.fillText('Units', 360, 190);
+            ctx.fillText('Profit', 10, 30);
+        }
+
+        function exportToCSV() {
+            const csv = [
+                ['Metric', 'Value'],
+                ['Product Cost', appState.product.totalCost],
+                ['Selling Price', appState.product.sellingPrice],
+                ['Net Profit', appState.product.netProfit],
+                ['Profit Margin', appState.product.margin + '%'],
+                ['Expected Sales', appState.campaign.expectedSales || 'N/A'],
+                ['Expected ROAS', appState.campaign.expectedROAS || 'N/A']
+            ].map(row => row.join(',')).join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'business-report.csv';
+            a.click();
+        }
+
+        function saveData() {
+            const data = {
+                product: appState.product,
+                campaign: {
+                    budget: document.getElementById('adsBudget').value,
+                    conversionRate: document.getElementById('conversionRate').value,
+                    traffic: document.getElementById('expectedTraffic').value,
+                    cpc: document.getElementById('cpc').value
+                },
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('businessDashboard', JSON.stringify(data));
+            
+            alert('✅ Data saved successfully!');
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('businessDashboard');
+            if (saved) {
+                const data = JSON.parse(saved);
+                
+                document.getElementById('purchaseCost').value = data.product.purchaseCost;
+                document.getElementById('confirmationCost').value = data.product.confirmationCost;
+                document.getElementById('deliveryCost').value = data.product.deliveryCost;
+                document.getElementById('additionalCosts').value = data.product.additionalCosts;
+                document.getElementById('sellingPrice').value = data.product.sellingPrice;
+                
+                if (data.campaign) {
+                    document.getElementById('adsBudget').value = data.campaign.budget;
+                    document.getElementById('conversionRate').value = data.campaign.conversionRate;
+                    document.getElementById('expectedTraffic').value = data.campaign.traffic;
+                    document.getElementById('cpc').value = data.campaign.cpc;
+                }
+                
+                calculateProduct();
+                calculateCampaign();
+                
+                alert('✅ Data loaded successfully!');
+            } else {
+                alert('❌ No saved data found');
+            }
+        }
+
+        function loadSavedData() {
+            const saved = localStorage.getItem('businessDashboard');
+            if (saved) {
+                const data = JSON.parse(saved);
+                if (data.product) {
+                    appState.product = data.product;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
